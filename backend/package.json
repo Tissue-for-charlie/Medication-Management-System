@@ -9,6 +9,8 @@
     "dev": "cross-env NODE_ENV=development nodemon src/server.js",
     "seed": "node scripts/seed.js",
     "smoke": "node scripts/smoke-test.js",
+    "smoke:rbac": "node scripts/smoke-rbac.js",
+    "smoke:forgot": "node scripts/smoke-forgot-password.js",
     "lint": "eslint src/",
     "format": "prettier --write \"src/**/*.js\"",
     "test": "jest"

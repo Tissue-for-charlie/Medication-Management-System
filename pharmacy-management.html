@@ -252,6 +252,325 @@
       display: none;
     }
 
+    .login-link {
+      font-size: 13px;
+      color: var(--accent-primary);
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-left: auto;
+    }
+
+    .login-link:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    /* ===== 忘记密码模态框 ===== */
+    #forgot-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.2s ease;
+    }
+
+    #forgot-modal.active {
+      display: flex;
+    }
+
+    /* 注册 / 角色变更模态框：复用忘记密码的遮罩与显隐规则 */
+    #register-modal,
+    #role-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.2s ease;
+    }
+
+    #register-modal.active,
+    #role-modal.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .forgot-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 40px;
+      width: 440px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(0, 212, 170, 0.05);
+      animation: slideUp 0.25s ease;
+    }
+
+    .forgot-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+      border-radius: 2px;
+    }
+
+    .forgot-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .forgot-header h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .forgot-header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* 步骤指示器 */
+    .forgot-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .forgot-step-dot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .forgot-step-dot .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .forgot-step-dot.active {
+      color: var(--accent-primary);
+    }
+
+    .forgot-step-dot.active .dot {
+      background: var(--accent-primary);
+      color: var(--bg-primary);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.15);
+    }
+
+    .forgot-step-dot.done .dot {
+      background: rgba(0, 212, 170, 0.15);
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .forgot-step-bar {
+      width: 28px;
+      height: 1px;
+      background: var(--border-light);
+    }
+
+    .forgot-pane {
+      display: none;
+    }
+
+    .forgot-pane.active {
+      display: block;
+      animation: slideUp 0.2s ease;
+    }
+
+    .forgot-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: -8px 0 16px;
+      line-height: 1.6;
+    }
+
+    .forgot-msg {
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .forgot-msg.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--accent-danger);
+      display: block;
+    }
+
+    .forgot-msg.success {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-success);
+      display: block;
+    }
+
+    .forgot-msg.info {
+      background: rgba(0, 145, 255, 0.08);
+      border: 1px solid rgba(0, 145, 255, 0.25);
+      color: var(--accent-secondary);
+      display: block;
+    }
+
+    /* 验证码输入组 */
+    .code-group {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .code-group input {
+      flex: 1;
+    }
+
+    .btn-code {
+      white-space: nowrap;
+      padding: 12px 16px;
+      font-size: 13px;
+      min-width: 110px;
+      justify-content: center;
+    }
+
+    .btn-code:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* 密码强度指示器 */
+    .pwd-strength {
+      margin: -10px 0 16px;
+    }
+
+    .pwd-strength-bar {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .pwd-strength-bar .seg {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border-light);
+      transition: background 0.25s;
+    }
+
+    .pwd-strength-bar .seg.s1 { background: var(--accent-danger); }
+    .pwd-strength-bar .seg.s2 { background: var(--accent-warning); }
+    .pwd-strength-bar .seg.s3 { background: var(--accent-primary); }
+    .pwd-strength-bar .seg.s4 { background: var(--accent-success); }
+
+    .pwd-strength-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pwd-strength-label .level {
+      font-weight: 600;
+    }
+
+    .pwd-tips {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 10px 0 16px;
+    }
+
+    .forgot-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .forgot-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .forgot-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .forgot-close:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .forgot-footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .forgot-footer a {
+      color: var(--accent-primary);
+      cursor: pointer;
+    }
+
     /* ===== MAIN LAYOUT ===== */
     #app {
       display: none;
@@ -400,8 +719,8 @@
     .topbar {
       background: var(--bg-secondary);
       border-bottom: 1px solid var(--border);
-      padding: 0 32px;
-      height: 64px;
+      padding: 16px 32px;
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -580,7 +899,7 @@
     }
 
     .card-header {
-      padding: 20px 24px;
+      padding: 20px 32px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -601,8 +920,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
-      flex-wrap: gap;
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .section-title {
@@ -614,6 +934,7 @@
       display: flex;
       gap: 10px;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .table-container {
@@ -910,6 +1231,19 @@
       font-size: 13px;
       outline: none;
       transition: border-color 0.2s;
+      height: 35px;
+      box-sizing: border-box;
+      vertical-align: middle;
+    }
+
+    .filter-bar select {
+      cursor: pointer;
+      padding-right: 28px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M2 4l4 4 4-4z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
     }
 
     .filter-bar select:focus,
@@ -1043,6 +1377,132 @@
       background: var(--accent-danger);
       border: 2px solid var(--bg-secondary);
     }
+
+    /* ============================================================
+       LAYOUT FILL PATCH v1.0 — 统一布局填充补丁
+       说明：仅新增 width/height/flex 弹性布局属性，不改动原有
+            视觉、字体、色彩、组件样式、文字、数据、按钮、图标。
+            所有 7 个页面（数据总览 + 6 个列表管理页）共用此逻辑。
+       ============================================================ */
+
+    /* --- 全局通用布局改造（所有页面共用） --- */
+
+    /* 主区域：纵向铺满屏幕高度、横向占满侧边栏以外全部宽度，消除右侧黑边空白 */
+    .main {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 100vh;
+    }
+
+    /* 内容容器：纵向弹性填充，使页面可纵向铺满 */
+    .content {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 当前激活页面：纵向弹性撑满 content 剩余高度，消除底部空白 */
+    .page.active {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    /* 所有外层卡片容器：自适应填满父容器，取消固定窄宽度限制 */
+    .card,
+    .table-container {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* --- 6 个列表管理页改造（用户/分类/药品/采购/供应商/销售） --- */
+
+    /* 顶部操作栏（新增按钮+筛选下拉+搜索框）宽度 100% 铺满卡片 */
+    .section-header,
+    .filter-bar {
+      width: 100%;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+
+    /* 表格外层卡片：弹性纵向布局，flex:1 撑满 page 剩余高度 */
+    .table-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 600px;
+      flex: 1 1 auto;
+    }
+
+    /* 表格滚动容器：flex:1 自动撑开卡片剩余高度，填充表格下方空白 */
+    .table-container > table {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    /* 分页器固定在卡片底部，不被压缩 */
+    .table-container > .pagination {
+      flex-shrink: 0;
+    }
+
+    /* --- 数据总览页面专属改造 --- */
+
+    /* 顶部 4 个指标卡片行：flex 四等分横向铺满整行 */
+    .stats-grid {
+      display: flex;
+      gap: 32px;
+      flex-shrink: 0;
+    }
+
+    .stats-grid .stat-card {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    /* 中部双栏图表容器：左右卡片 flex:1 强制等高，宽度均分填满页面，消除右侧空白 */
+    .dashboard-row {
+      display: flex;
+      gap: 20px;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+
+    .dashboard-row > .card {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .dashboard-row > .card > .card-body {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    /* 底部销售记录表卡片：width:100%，表格区域 flex:1 向下拉伸补齐底部空白 */
+    #page-dashboard > div:last-child {
+      width: 100%;
+      box-sizing: border-box;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    #page-dashboard > div:last-child > .card {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    #page-dashboard > div:last-child > .card > table {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
   </style>
 </head>
 
@@ -1070,12 +1530,220 @@
         <input type="checkbox" id="remember" style="width:auto;accent-color:var(--accent-primary)">
         <label for="remember"
           style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--text-secondary);cursor:pointer;">记住我</label>
-        <span style="margin-left:auto;font-size:13px;color:var(--text-muted);cursor:not-allowed;">忘记密码？</span>
+        <span class="login-link" onclick="openForgotPassword()">忘记密码？</span>
       </div>
       <button class="btn btn-primary btn-full" onclick="doLogin()">登 录</button>
       <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:20px;">
         超级管理员：admin / 123456
       </p>
+      <p style="text-align:center;font-size:13px;color:var(--text-secondary);margin-top:12px;">
+        还没有账号？<span class="login-link" style="margin-left:4px;" onclick="openRegister()">立即注册</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ 忘记密码 ============ -->
+  <div id="forgot-modal" role="dialog" aria-modal="true" aria-label="忘记密码">
+    <div class="forgot-box">
+      <button class="forgot-close" onclick="closeForgotPassword()" aria-label="关闭">×</button>
+      <div class="forgot-header">
+        <h2>找回密码</h2>
+        <p id="forgot-subtitle">通过验证码重置您的登录密码</p>
+      </div>
+
+      <!-- 步骤指示器 -->
+      <div class="forgot-steps">
+        <div class="forgot-step-dot active" id="fp-step-1">
+          <span class="dot">1</span><span>验证身份</span>
+        </div>
+        <div class="forgot-step-bar"></div>
+        <div class="forgot-step-dot" id="fp-step-2">
+          <span class="dot">2</span><span>输入验证码</span>
+        </div>
+        <div class="forgot-step-bar"></div>
+        <div class="forgot-step-dot" id="fp-step-3">
+          <span class="dot">3</span><span>设置新密码</span>
+        </div>
+      </div>
+
+      <div class="forgot-msg" id="forgot-msg"></div>
+
+      <!-- 步骤 1：账号输入 -->
+      <div class="forgot-pane active" id="forgot-pane-1">
+        <div class="form-group">
+          <label>账号 / 邮箱 / 手机号</label>
+          <input type="text" id="fp-account" placeholder="请输入登录账号、邮箱或手机号"
+                 onkeydown="if(event.key==='Enter') sendResetCode()">
+        </div>
+        <div class="forgot-hint">
+          系统将向该账号绑定的邮箱或手机号发送 6 位数字验证码。若账号不存在，出于安全考虑不会发送。
+        </div>
+        <div class="forgot-actions">
+          <button class="btn btn-secondary" onclick="closeForgotPassword()">取消</button>
+          <button class="btn btn-primary" id="fp-send-btn" onclick="sendResetCode()">发送验证码</button>
+        </div>
+      </div>
+
+      <!-- 步骤 2：验证码 -->
+      <div class="forgot-pane" id="forgot-pane-2">
+        <div class="form-group">
+          <label>验证码</label>
+          <div class="code-group">
+            <input type="text" id="fp-code" placeholder="6 位数字验证码" maxlength="6"
+                   inputmode="numeric" pattern="\d{6}"
+                   oninput="this.value=this.value.replace(/\D/g,'')"
+                   onkeydown="if(event.key==='Enter') verifyResetCode()">
+            <button class="btn btn-secondary btn-code" id="fp-resend-btn" onclick="sendResetCode()">重新发送</button>
+          </div>
+        </div>
+        <div class="forgot-hint" id="fp-code-hint">
+          验证码已发送，10 分钟内有效。
+        </div>
+        <div class="forgot-actions">
+          <button class="btn btn-secondary" onclick="forgotPrev(2)">上一步</button>
+          <button class="btn btn-primary" id="fp-verify-btn" onclick="verifyResetCode()">校验验证码</button>
+        </div>
+      </div>
+
+      <!-- 步骤 3：新密码 -->
+      <div class="forgot-pane" id="forgot-pane-3">
+        <div class="form-group">
+          <label>新密码</label>
+          <input type="password" id="fp-newpwd" placeholder="设置新密码"
+                 oninput="updatePwdStrength(this.value)">
+          <div class="pwd-strength" id="pwd-strength" style="display:none;">
+            <div class="pwd-strength-bar">
+              <div class="seg" id="pwd-seg-1"></div>
+              <div class="seg" id="pwd-seg-2"></div>
+              <div class="seg" id="pwd-seg-3"></div>
+              <div class="seg" id="pwd-seg-4"></div>
+            </div>
+            <div class="pwd-strength-label">
+              <span>密码强度</span>
+              <span class="level" id="pwd-level">—</span>
+            </div>
+          </div>
+          <div class="pwd-tips">至少 8 位，需包含字母和数字。建议使用大小写组合与特殊字符。</div>
+        </div>
+        <div class="form-group">
+          <label>确认新密码</label>
+          <input type="password" id="fp-confirmpwd" placeholder="请再次输入新密码"
+                 onkeydown="if(event.key==='Enter') doResetPassword()">
+        </div>
+        <div class="forgot-actions">
+          <button class="btn btn-secondary" onclick="forgotPrev(3)">上一步</button>
+          <button class="btn btn-primary" id="fp-reset-btn" onclick="doResetPassword()">重置密码</button>
+        </div>
+      </div>
+
+      <div class="forgot-footer">
+        想起密码了？<a onclick="closeForgotPassword()">返回登录</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 注册账号 ============ -->
+  <div id="register-modal" role="dialog" aria-modal="true" aria-label="注册账号">
+    <div class="forgot-box">
+      <button class="forgot-close" onclick="closeRegister()" aria-label="关闭">×</button>
+      <div class="forgot-header">
+        <h2>注册新账号</h2>
+        <p>填写信息创建账号，注册后默认为普通用户</p>
+      </div>
+
+      <div class="forgot-msg" id="reg-msg"></div>
+
+      <div class="forgot-pane active">
+        <div class="form-group">
+          <label>用户名</label>
+          <input type="text" id="reg-username" placeholder="至少 3 个字符，登录账号"
+                 onkeydown="if(event.key==='Enter') document.getElementById('reg-name').focus()">
+        </div>
+        <div class="form-group">
+          <label>姓名</label>
+          <input type="text" id="reg-name" placeholder="真实姓名"
+                 onkeydown="if(event.key==='Enter') document.getElementById('reg-phone').focus()">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>手机号</label>
+            <input type="text" id="reg-phone" placeholder="138xxxx"
+                   onkeydown="if(event.key==='Enter') document.getElementById('reg-email').focus()">
+          </div>
+          <div class="form-group">
+            <label>邮箱</label>
+            <input type="email" id="reg-email" placeholder="name@example.com"
+                   onkeydown="if(event.key==='Enter') document.getElementById('reg-pass').focus()">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <input type="password" id="reg-pass" placeholder="至少 8 位，含字母和数字"
+                 oninput="updatePwdStrength(this.value,'reg')">
+          <div class="pwd-strength" id="reg-pwd-strength" style="display:none;">
+            <div class="pwd-strength-bar">
+              <div class="seg" id="reg-pwd-seg-1"></div>
+              <div class="seg" id="reg-pwd-seg-2"></div>
+              <div class="seg" id="reg-pwd-seg-3"></div>
+              <div class="seg" id="reg-pwd-seg-4"></div>
+            </div>
+            <div class="pwd-strength-label">
+              <span>密码强度</span>
+              <span class="level" id="reg-pwd-level">—</span>
+            </div>
+          </div>
+          <div class="pwd-tips">至少 8 位，需包含字母和数字。建议使用大小写组合与特殊字符。</div>
+        </div>
+        <div class="form-group">
+          <label>确认密码</label>
+          <input type="password" id="reg-confirm" placeholder="请再次输入密码"
+                 onkeydown="if(event.key==='Enter') doRegister()">
+        </div>
+        <div class="forgot-actions">
+          <button class="btn btn-secondary" onclick="closeRegister()">取消</button>
+          <button class="btn btn-primary" id="reg-btn" onclick="doRegister()">注 册</button>
+        </div>
+      </div>
+
+      <div class="forgot-footer">
+        已有账号？<a onclick="closeRegister()">返回登录</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变更用户角色（仅超级管理员） ============ -->
+  <div id="role-modal" role="dialog" aria-modal="true" aria-label="变更用户角色">
+    <div class="forgot-box" style="width:400px;">
+      <button class="forgot-close" onclick="closeRoleModal()" aria-label="关闭">×</button>
+      <div class="forgot-header">
+        <h2>变更用户角色</h2>
+        <p>仅超级管理员可操作，变更将记录审计日志</p>
+      </div>
+
+      <div class="forgot-msg" id="role-msg"></div>
+
+      <div class="forgot-pane active">
+        <div class="form-group">
+          <label>用户名</label>
+          <input type="text" id="role-username" readonly>
+        </div>
+        <div class="form-group">
+          <label>当前角色</label>
+          <input type="text" id="role-current" readonly>
+        </div>
+        <div class="form-group">
+          <label>新角色</label>
+          <select id="role-new">
+            <option>普通用户</option>
+            <option>管理员</option>
+            <option>超级管理员</option>
+          </select>
+        </div>
+        <div class="forgot-actions">
+          <button class="btn btn-secondary" onclick="closeRoleModal()">取消</button>
+          <button class="btn btn-primary" id="role-btn" onclick="confirmChangeRole()">确认变更</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1094,10 +1762,10 @@
         </div>
 
         <div class="nav-section">系统管理</div>
-        <div class="nav-item" onclick="goto('users')">
+        <div class="nav-item" data-role="超级管理员" onclick="goto('users')">
           <span class="icon">👥</span> 用户管理
         </div>
-        <div class="nav-item" onclick="goto('categories')">
+        <div class="nav-item" data-role="管理员" onclick="goto('categories')">
           <span class="icon">🗂️</span> 分类管理
         </div>
 
@@ -1106,10 +1774,10 @@
           <span class="icon">💉</span> 药品管理
           <span class="nav-badge" id="badge-medicines" style="display:none;">0</span>
         </div>
-        <div class="nav-item" onclick="goto('procurement')">
+        <div class="nav-item" data-role="管理员" onclick="goto('procurement')">
           <span class="icon">📦</span> 采购管理
         </div>
-        <div class="nav-item" onclick="goto('suppliers')">
+        <div class="nav-item" data-role="管理员" onclick="goto('suppliers')">
           <span class="icon">🏭</span> 供应商管理
         </div>
         <div class="nav-item" onclick="goto('sales')">
@@ -1282,6 +1950,16 @@
               <button class="btn btn-primary" onclick="openModal('category')">+ 新增分类</button>
             </div>
           </div>
+          <div class="filter-bar">
+            <label>状态</label>
+            <select onchange="filterTable('categories',this.value,'status')">
+              <option value="">全部</option>
+              <option>启用</option>
+              <option>禁用</option>
+            </select>
+            <input type="text" placeholder="搜索分类名称/编码..." oninput="filterTable('categories',this.value,'search')"
+              style="margin-left:auto;">
+          </div>
           <div class="table-container">
             <table>
               <thead>
@@ -1298,6 +1976,10 @@
               </thead>
               <tbody id="categories-tbody"></tbody>
             </table>
+            <div class="pagination">
+              <span id="categories-info"></span>
+              <div class="page-btns" id="categories-pages"></div>
+            </div>
           </div>
         </div>
 
@@ -1405,6 +2087,16 @@
               <button class="btn btn-primary" onclick="openModal('supplier')">+ 新增供应商</button>
             </div>
           </div>
+          <div class="filter-bar">
+            <label>合作状态</label>
+            <select onchange="filterTable('suppliers',this.value,'status')">
+              <option value="">全部</option>
+              <option>合作中</option>
+              <option>已停合作</option>
+            </select>
+            <input type="text" placeholder="搜索供应商名称/联系人..." oninput="filterTable('suppliers',this.value,'search')"
+              style="margin-left:auto;">
+          </div>
           <div class="table-container">
             <table>
               <thead>
@@ -1421,6 +2113,10 @@
               </thead>
               <tbody id="suppliers-tbody"></tbody>
             </table>
+            <div class="pagination">
+              <span id="suppliers-info"></span>
+              <div class="page-btns" id="suppliers-pages"></div>
+            </div>
           </div>
         </div>
 
@@ -1518,6 +2214,35 @@
       sales: '/sales',
     };
 
+    // ============ 角色层级（与后端 lib/roles.js 保持同步） ============
+    const ROLE_LEVELS = { '普通用户': 1, '管理员': 2, '超级管理员': 3 };
+    function hasRole(requiredRole) {
+      if (!currentUser || !currentUser.role) return false;
+      if (!requiredRole) return true; // 任何已认证用户
+      return (ROLE_LEVELS[currentUser.role] || 0) >= (ROLE_LEVELS[requiredRole] || 0);
+    }
+    // 各页面所需最低角色（undefined = 任何已认证）
+    const PAGE_ROLE = {
+      dashboard: undefined,
+      users: '超级管理员',
+      categories: '管理员',
+      medicines: undefined,
+      procurement: '管理员',
+      suppliers: '管理员',
+      sales: undefined,
+    };
+    // 根据当前用户角色显隐侧边栏导航
+    function applyNavVisibility() {
+      document.querySelectorAll('.nav-item').forEach(el => {
+        const need = el.getAttribute('data-role');
+        if (need && !hasRole(need)) {
+          el.style.display = 'none';
+        } else {
+          el.style.display = '';
+        }
+      });
+    }
+
     const DB = {
       users: [],
       categories: [],
@@ -1561,8 +2286,28 @@
       let json = null;
       try { json = text ? JSON.parse(text) : null; } catch { json = null; }
       if (!r.ok) {
-        const msg = (json && json.error) ? json.error : (json && json.message ? json.message : '请求失败');
-        throw new Error(typeof msg === 'string' ? msg : JSON.stringify(msg));
+        let msg = '请求失败';
+        if (json) {
+          if (typeof json.error === 'string') msg = json.error;
+          else if (json.error && typeof json.error.message === 'string') msg = json.error.message;
+          else if (typeof json.message === 'string') msg = json.message;
+        }
+        // 401：令牌失效或未认证，自动登出回到登录页
+        if (r.status === 401) {
+          localStorage.removeItem('authToken');
+          localStorage.removeItem('tokenType');
+          localStorage.removeItem('currentUser');
+          if (typeof currentUser !== 'undefined') currentUser = null;
+          msg = msg || '登录已过期，请重新登录';
+          if (typeof toast === 'function') toast(msg, 'error');
+          if (typeof showLoginScreen === 'function') showLoginScreen();
+          throw new Error(msg);
+        }
+        // 403：权限不足，加前缀让用户清楚是权限问题
+        if (r.status === 403) {
+          msg = '权限不足：' + msg;
+        }
+        throw new Error(msg);
       }
       return json;
     }
@@ -1572,8 +2317,13 @@
         const r = await apiRequest(endpoints[dbKey], { params: { pageSize: 1000 } });
         DB[dbKey] = r.data || [];
       } catch (error) {
-        console.error(`❌ ${dbKey} 数据加载失败:`, error.message);
-        DB[dbKey] = [];
+        // 权限不足属预期（如普通用户加载 users/procurement 等），静默置空不刷控制台
+        if (/权限不足/.test(error.message)) {
+          DB[dbKey] = [];
+        } else {
+          console.error(`❌ ${dbKey} 数据加载失败:`, error.message);
+          DB[dbKey] = [];
+        }
       }
     }
 
@@ -1610,6 +2360,7 @@
         err.style.display = 'none';
         document.getElementById('login-screen').style.display = 'none';
         document.getElementById('app').style.display = 'flex';
+        applyNavVisibility();
         await initApp();
       } catch (e) {
         err.textContent = e.message || '账号或密码错误，请重试';
@@ -1621,6 +2372,358 @@
 
     document.getElementById('login-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
     document.getElementById('login-user').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+    // ============ 忘记密码 ============
+    // 状态：account（账号）、resetToken（验证码通过后签发）、resendTimer、countdown
+    let fpState = { account: '', resetToken: '', channel: '', targetMasked: '', expiresIn: 0, devCode: '' };
+
+    function openForgotPassword() {
+      // 重置状态与界面
+      fpState = { account: '', resetToken: '', channel: '', targetMasked: '', expiresIn: 0, devCode: '' };
+      document.getElementById('fp-account').value = document.getElementById('login-user').value || '';
+      document.getElementById('fp-code').value = '';
+      document.getElementById('fp-newpwd').value = '';
+      document.getElementById('fp-confirmpwd').value = '';
+      document.getElementById('pwd-strength').style.display = 'none';
+      showForgotMsg('');
+      forgotGoto(1);
+      document.getElementById('forgot-modal').classList.add('active');
+      setTimeout(() => document.getElementById('fp-account').focus(), 50);
+    }
+
+    function closeForgotPassword() {
+      document.getElementById('forgot-modal').classList.remove('active');
+      // 清除倒计时
+      if (fpState._resendTimer) { clearInterval(fpState._resendTimer); fpState._resendTimer = null; }
+      // 清除按钮加载态
+      ['fp-send-btn', 'fp-verify-btn', 'fp-reset-btn', 'fp-resend-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
+      });
+    }
+
+    // 点击遮罩关闭
+    document.getElementById('forgot-modal').addEventListener('click', e => {
+      if (e.target.id === 'forgot-modal') closeForgotPassword();
+    });
+    // ESC 关闭
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.getElementById('forgot-modal').classList.contains('active')) {
+        closeForgotPassword();
+      }
+    });
+
+    function forgotGoto(step) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById('forgot-pane-' + n).classList.toggle('active', n === step);
+        const dot = document.getElementById('fp-step-' + n);
+        dot.classList.toggle('active', n === step);
+        dot.classList.toggle('done', n < step);
+      });
+      const titles = {
+        1: '通过验证码重置您的登录密码',
+        2: '输入您收到的 6 位验证码',
+        3: '为您的账号设置新密码'
+      };
+      document.getElementById('forgot-subtitle').textContent = titles[step];
+      showForgotMsg('');
+    }
+
+    function forgotPrev(currentStep) {
+      if (currentStep > 1) forgotGoto(currentStep - 1);
+    }
+
+    function showForgotMsg(text, type) {
+      const el = document.getElementById('forgot-msg');
+      el.className = 'forgot-msg' + (type ? ' ' + type : '');
+      el.textContent = text || '';
+    }
+
+    // 第一步 / 重新发送：请求验证码
+    async function sendResetCode() {
+      const account = document.getElementById('fp-account').value.trim();
+      if (!account) { showForgotMsg('请输入账号 / 邮箱 / 手机号', 'error'); return; }
+
+      const btn = document.getElementById('fp-send-btn');
+      const resendBtn = document.getElementById('fp-resend-btn');
+      const targetBtn = document.getElementById('forgot-pane-2').classList.contains('active') ? resendBtn : btn;
+      targetBtn.disabled = true;
+      const origText = targetBtn.textContent;
+      targetBtn.textContent = '发送中...';
+
+      try {
+        const r = await apiRequest('/auth/forgot-password', { method: 'POST', body: { account } });
+        fpState.account = account;
+        fpState.channel = r.data.channel;
+        fpState.targetMasked = r.data.targetMasked;
+        fpState.expiresIn = r.data.expiresIn;
+        fpState.devCode = r.data.devCode || '';  // 仅开发模式回传
+
+        // 开发模式下直接显示验证码，便于本地联调
+        let hint = `验证码已发送至 ${r.data.targetMasked || '您的联系方式'}，10 分钟内有效。`;
+        if (fpState.devCode) {
+          hint = `【开发模式】验证码：${fpState.devCode}（10 分钟内有效）`;
+        }
+        document.getElementById('fp-code-hint').textContent = hint;
+
+        showForgotMsg(fpState.devCode
+          ? `开发模式：本次验证码为 ${fpState.devCode}`
+          : (r.message || `验证码已发送至 ${r.data.targetMasked || '您的联系方式'}`),
+          fpState.devCode ? 'info' : 'success');
+
+        forgotGoto(2);
+        startResendCountdown();
+        setTimeout(() => document.getElementById('fp-code').focus(), 50);
+      } catch (e) {
+        showForgotMsg(e.message || '验证码发送失败，请稍后重试', 'error');
+      } finally {
+        targetBtn.disabled = false;
+        targetBtn.textContent = origText;
+      }
+    }
+
+    function startResendCountdown() {
+      const btn = document.getElementById('fp-resend-btn');
+      if (fpState._resendTimer) clearInterval(fpState._resendTimer);
+      let remain = 60;
+      btn.disabled = true;
+      btn.textContent = `${remain}s 后重发`;
+      fpState._resendTimer = setInterval(() => {
+        remain--;
+        if (remain <= 0) {
+          clearInterval(fpState._resendTimer);
+          fpState._resendTimer = null;
+          btn.disabled = false;
+          btn.textContent = '重新发送';
+        } else {
+          btn.textContent = `${remain}s 后重发`;
+        }
+      }, 1000);
+    }
+
+    // 第二步：校验验证码
+    async function verifyResetCode() {
+      const code = document.getElementById('fp-code').value.trim();
+      if (!/^\d{6}$/.test(code)) { showForgotMsg('请输入 6 位数字验证码', 'error'); return; }
+
+      const btn = document.getElementById('fp-verify-btn');
+      btn.disabled = true;
+      btn.textContent = '校验中...';
+
+      try {
+        const r = await apiRequest('/auth/verify-code', {
+          method: 'POST',
+          body: { account: fpState.account, code }
+        });
+        fpState.resetToken = r.data.resetToken;
+        showForgotMsg('验证码校验通过，请设置新密码', 'success');
+        forgotGoto(3);
+        setTimeout(() => document.getElementById('fp-newpwd').focus(), 50);
+      } catch (e) {
+        showForgotMsg(e.message || '验证码校验失败', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '校验验证码';
+      }
+    }
+
+    // 密码强度计算（前端预览，最终以服务端校验为准）
+    // prefix: ''（忘记密码，ID 为 pwd-strength/pwd-seg-N/pwd-level）或 'reg'（注册）
+    function updatePwdStrength(pwd, prefix) {
+      const p = prefix ? prefix + '-' : '';
+      const wrap = document.getElementById(p + 'pwd-strength');
+      if (!wrap) return;
+      const lvl = document.getElementById(p + 'pwd-level');
+      if (!pwd) { wrap.style.display = 'none'; if (lvl) lvl.textContent = '—'; return; }
+      wrap.style.display = 'block';
+
+      let score = 0;
+      if (pwd.length >= 8) score++;
+      if (pwd.length >= 12) score++;
+      if (/[a-z]/.test(pwd) && /[A-Z]/.test(pwd)) score++;
+      if (/\d/.test(pwd) && /[^a-zA-Z0-9]/.test(pwd)) score++;
+      if (score > 4) score = 4;
+
+      [1, 2, 3, 4].forEach(i => {
+        const seg = document.getElementById(p + 'pwd-seg-' + i);
+        if (seg) seg.className = 'seg' + (i <= score ? ' s' + score : '');
+      });
+
+      const labels = { 0: '过短', 1: '弱', 2: '中', 3: '强', 4: '极强' };
+      const colorClass = { 0: 'var(--text-muted)', 1: 'var(--accent-danger)', 2: 'var(--accent-warning)', 3: 'var(--accent-primary)', 4: 'var(--accent-success)' };
+      if (lvl) {
+        lvl.textContent = labels[score] || '—';
+        lvl.style.color = colorClass[score];
+      }
+    }
+
+    // 第三步：提交重置
+    async function doResetPassword() {
+      const newPwd = document.getElementById('fp-newpwd').value;
+      const confirmPwd = document.getElementById('fp-confirmpwd').value;
+
+      if (!newPwd) { showForgotMsg('请输入新密码', 'error'); return; }
+      if (newPwd.length < 8) { showForgotMsg('密码长度至少 8 位', 'error'); return; }
+      if (!/[a-zA-Z]/.test(newPwd)) { showForgotMsg('密码必须包含字母', 'error'); return; }
+      if (!/\d/.test(newPwd)) { showForgotMsg('密码必须包含数字', 'error'); return; }
+      if (newPwd !== confirmPwd) { showForgotMsg('两次输入的密码不一致', 'error'); return; }
+
+      const btn = document.getElementById('fp-reset-btn');
+      btn.disabled = true;
+      btn.textContent = '重置中...';
+
+      try {
+        await apiRequest('/auth/reset-password', {
+          method: 'POST',
+          body: { account: fpState.account, resetToken: fpState.resetToken, newPassword: newPwd }
+        });
+        showForgotMsg('密码重置成功！即将返回登录', 'success');
+        btn.textContent = '成功';
+        // 自动填充账号，方便用户立即登录
+        setTimeout(() => {
+          closeForgotPassword();
+          document.getElementById('login-user').value = fpState.account;
+          document.getElementById('login-pass').value = '';
+          document.getElementById('login-pass').focus();
+        }, 1500);
+      } catch (e) {
+        showForgotMsg(e.message || '密码重置失败', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '重置密码';
+      }
+    }
+
+    // ============ 注册 ============
+    function openRegister() {
+      // 重置表单
+      ['reg-username', 'reg-name', 'reg-phone', 'reg-email', 'reg-pass', 'reg-confirm'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('reg-pwd-strength').style.display = 'none';
+      document.getElementById('reg-pwd-level').textContent = '—';
+      showRegMsg('');
+      document.getElementById('register-modal').classList.add('active');
+      setTimeout(() => document.getElementById('reg-username').focus(), 50);
+    }
+
+    function closeRegister() {
+      document.getElementById('register-modal').classList.remove('active');
+      const btn = document.getElementById('reg-btn');
+      if (btn) { btn.disabled = false; btn.textContent = '注 册'; }
+    }
+
+    document.getElementById('register-modal').addEventListener('click', e => {
+      if (e.target.id === 'register-modal') closeRegister();
+    });
+
+    function showRegMsg(text, type) {
+      const el = document.getElementById('reg-msg');
+      el.className = 'forgot-msg' + (type ? ' ' + type : '');
+      el.textContent = text || '';
+    }
+
+    async function doRegister() {
+      const username = document.getElementById('reg-username').value.trim();
+      const name = document.getElementById('reg-name').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const pass = document.getElementById('reg-pass').value;
+      const confirm = document.getElementById('reg-confirm').value;
+
+      // 前端预校验
+      if (!username || username.length < 3) { showRegMsg('用户名至少 3 个字符', 'error'); return; }
+      if (!name) { showRegMsg('请输入姓名', 'error'); return; }
+      if (!phone) { showRegMsg('请输入手机号', 'error'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showRegMsg('邮箱格式不正确', 'error'); return; }
+      if (pass.length < 8) { showRegMsg('密码长度至少 8 位', 'error'); return; }
+      if (!/[a-zA-Z]/.test(pass)) { showRegMsg('密码必须包含字母', 'error'); return; }
+      if (!/\d/.test(pass)) { showRegMsg('密码必须包含数字', 'error'); return; }
+      if (pass !== confirm) { showRegMsg('两次输入的密码不一致', 'error'); return; }
+
+      const btn = document.getElementById('reg-btn');
+      btn.disabled = true;
+      btn.textContent = '注册中...';
+
+      try {
+        await apiRequest('/auth/register', {
+          method: 'POST',
+          body: { username, name, phone, email, password: pass }
+        });
+        showRegMsg('注册成功！即将返回登录', 'success');
+        btn.textContent = '成功';
+        setTimeout(() => {
+          closeRegister();
+          document.getElementById('login-user').value = username;
+          document.getElementById('login-pass').value = '';
+          document.getElementById('login-pass').focus();
+          toast('注册成功，请登录', 'success');
+        }, 1200);
+      } catch (e) {
+        showRegMsg(e.message || '注册失败，请稍后重试', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '注 册';
+      }
+    }
+
+    // ============ 变更用户角色（仅超级管理员） ============
+    function changeRole(id) {
+      const u = DB.users.find(x => x.id === id);
+      if (!u) { toast('用户不存在', 'error'); return; }
+      document.getElementById('role-username').value = u.username;
+      document.getElementById('role-current').value = u.role;
+      document.getElementById('role-new').value = u.role;
+      showRoleMsg('', '');
+      document.getElementById('role-modal').classList.add('active');
+    }
+
+    function closeRoleModal() {
+      document.getElementById('role-modal').classList.remove('active');
+      const btn = document.getElementById('role-btn');
+      if (btn) { btn.disabled = false; btn.textContent = '确认变更'; }
+    }
+
+    document.getElementById('role-modal').addEventListener('click', e => {
+      if (e.target.id === 'role-modal') closeRoleModal();
+    });
+
+    function showRoleMsg(text, type) {
+      const el = document.getElementById('role-msg');
+      el.className = 'forgot-msg' + (type ? ' ' + type : '');
+      el.textContent = text || '';
+    }
+
+    async function confirmChangeRole() {
+      const username = document.getElementById('role-username').value;
+      const oldRole = document.getElementById('role-current').value;
+      const newRole = document.getElementById('role-new').value;
+
+      if (oldRole === newRole) { showRoleMsg('新角色与当前角色相同，无需变更', 'info'); return; }
+
+      // 二次确认
+      if (!window.confirm(`确认将用户【${username}】的角色从【${oldRole}】变更为【${newRole}】？\n此操作将记录审计日志。`)) return;
+
+      const btn = document.getElementById('role-btn');
+      btn.disabled = true;
+      btn.textContent = '变更中...';
+
+      try {
+        const u = DB.users.find(x => x.username === username);
+        if (!u) { showRoleMsg('用户不存在，请刷新列表重试', 'error'); return; }
+        const r = await apiRequest(`/users/${u.id}/role`, { method: 'PUT', body: { role: newRole } });
+        toast(r.message || '角色变更成功', 'success');
+        closeRoleModal();
+        await reloadDb('users');
+        renderUsers();
+      } catch (e) {
+        showRoleMsg(e.message || '变更失败', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '确认变更';
+      }
+    }
 
     // ============ NAVIGATION ============
     const pageMeta = {
@@ -1634,6 +2737,12 @@
     };
 
     function goto(name) {
+      // 权限兜底：目标页所需角色不足时拦截（后端 403 是真边界，此处仅 UX）
+      const need = PAGE_ROLE[name];
+      if (need && !hasRole(need)) {
+        toast('权限不足，无法访问该模块', 'error');
+        return;
+      }
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       document.getElementById('page-' + name).classList.add('active');
@@ -1712,6 +2821,7 @@
               document.getElementById('user-avatar').textContent = currentUser.name[0];
               document.getElementById('login-screen').style.display = 'none';
               document.getElementById('app').style.display = 'flex';
+              applyNavVisibility();
             }
             initApp();
         }
@@ -1876,6 +2986,9 @@
       <td>
         <div class="table-actions">
           <button class="btn btn-warning btn-sm" onclick="editItem('user',${u.id})">编辑</button>
+          ${hasRole('超级管理员') ? `
+          <button class="btn btn-sm" style="background:rgba(0,145,255,0.15);color:var(--accent-secondary);border:1px solid rgba(0,145,255,0.3);"
+            ${u.id === currentUser.id ? 'disabled title="不能变更自己的角色"' : `onclick="changeRole(${u.id})"`}>变更角色</button>` : ''}
           <button class="btn btn-danger btn-sm" onclick="deleteItem('users',${u.id})">删除</button>
         </div>
       </td>
@@ -1886,8 +2999,14 @@
     }
 
     // ============ CATEGORIES ============
-    function renderCategories() {
-      document.getElementById('categories-tbody').innerHTML = DB.categories.map(c => `
+    function renderCategories(data) {
+      const d = data || DB.categories;
+      const pg = pages.categories || 1;
+      const ps = 8;
+      const total = d.length;
+      const slice = d.slice((pg - 1) * ps, pg * ps);
+
+      document.getElementById('categories-tbody').innerHTML = slice.map(c => `
     <tr>
       <td style="color:var(--text-muted);">${c.id}</td>
       <td style="font-weight:500;">${escapeHtml(c.name)}</td>
@@ -1903,6 +3022,9 @@
         </div>
       </td>
     </tr>`).join('') || '<tr><td colspan="8"><div class="empty-state"><div class="icon">🗂️</div><p>暂无分类数据</p></div></td></tr>';
+
+      document.getElementById('categories-info').textContent = `共 ${total} 条记录`;
+      renderPager('categories', total, pg, ps);
     }
 
     // ============ MEDICINES ============
@@ -2034,8 +3156,14 @@
     }
 
     // ============ SUPPLIERS ============
-    function renderSuppliers() {
-      document.getElementById('suppliers-tbody').innerHTML = DB.suppliers.map(s => `
+    function renderSuppliers(data) {
+      const d = data || DB.suppliers;
+      const pg = pages.suppliers || 1;
+      const ps = 8;
+      const total = d.length;
+      const slice = d.slice((pg - 1) * ps, pg * ps);
+
+      document.getElementById('suppliers-tbody').innerHTML = slice.map(s => `
     <tr>
       <td style="color:var(--text-muted);">${s.id}</td>
       <td style="font-weight:500;">${escapeHtml(s.name)}</td>
@@ -2051,6 +3179,9 @@
         </div>
       </td>
     </tr>`).join('') || '<tr><td colspan="8"><div class="empty-state"><div class="icon">🏭</div><p>暂无供应商数据</p></div></td></tr>';
+
+      document.getElementById('suppliers-info').textContent = `共 ${total} 条记录`;
+      renderPager('suppliers', total, pg, ps);
     }
 
     // ============ SALES ============
@@ -2098,7 +3229,12 @@
     }
 
     function gotoPage(name, pg) {
-      const d = name === 'users' ? DB.users : name === 'medicines' ? DB.medicines : name === 'procurement' ? DB.procurement : DB.sales;
+      const d = name === 'users' ? DB.users
+        : name === 'medicines' ? DB.medicines
+        : name === 'procurement' ? DB.procurement
+        : name === 'categories' ? DB.categories
+        : name === 'suppliers' ? DB.suppliers
+        : DB.sales;
       const maxPg = Math.ceil(d.length / 8) || 1;
       if (pg < 1 || pg > maxPg) return;
       pages[name] = pg;
@@ -2107,7 +3243,13 @@
 
     // ============ FILTER ============
     function filterTable(name, val, type) {
-      let d = name === 'users' ? DB.users : name === 'medicines' ? DB.medicines : name === 'procurement' ? DB.procurement : name === 'sales' ? DB.sales : [];
+      let d = name === 'users' ? DB.users
+        : name === 'medicines' ? DB.medicines
+        : name === 'procurement' ? DB.procurement
+        : name === 'categories' ? DB.categories
+        : name === 'suppliers' ? DB.suppliers
+        : name === 'sales' ? DB.sales
+        : [];
       if (!val) { renderPage(name); return; }
 
       if (type === 'search') d = d.filter(r => Object.values(r).some(v => String(v).includes(val)));
@@ -2121,6 +3263,8 @@
       if (name === 'users') renderUsers(d);
       else if (name === 'medicines') renderMedicines(d);
       else if (name === 'procurement') renderProcurement(d);
+      else if (name === 'categories') renderCategories(d);
+      else if (name === 'suppliers') renderSuppliers(d);
       else if (name === 'sales') renderSales(d);
     }
 
@@ -2146,16 +3290,17 @@
     </div>
     <div class="form-row">
       <div class="form-group"><label>手机号</label><input id="f-phone" placeholder="138xxxx"></div>
+      <div class="form-group"><label>邮箱</label><input type="email" id="f-email" placeholder="name@example.com"></div>
+    </div>
+    <div class="form-row">
       <div class="form-group"><label>角色</label>
         <select id="f-role"><option>超级管理员</option><option>管理员</option><option selected>普通用户</option></select>
       </div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>密码</label><input type="password" id="f-pass" placeholder="设置密码"></div>
       <div class="form-group"><label>状态</label>
         <select id="f-status"><option>启用</option><option>禁用</option></select>
       </div>
-    </div>`,
+    </div>
+    <div class="form-group"><label>密码</label><input type="password" id="f-pass" placeholder="留空则不修改"></div>`,
 
       category: () => `
     <div class="form-row">
@@ -2335,6 +3480,15 @@
         const el = document.getElementById('f-' + k);
         if (el) el.value = item[k];
       });
+
+      // 编辑用户时禁用角色字段（角色变更走专用接口 /users/:id/role）
+      if (type === 'user') {
+        const roleSel = document.getElementById('f-role');
+        if (roleSel) {
+          roleSel.disabled = true;
+          roleSel.title = '角色变更请使用"变更角色"按钮';
+        }
+      }
     }
 
     function closeModal() { document.getElementById('modal-overlay').classList.remove('active'); }
@@ -2348,15 +3502,29 @@
       let body = {};
       if (type === 'user') {
         const pass = getVal('f-pass');
-        body = {
-          username: getVal('f-username'),
-          name: getVal('f-name'),
-          phone: getVal('f-phone'),
-          role: getVal('f-role'),
-          status: getVal('f-status'),
-          created: new Date().toISOString().split('T')[0],
-          ...(pass ? { password: pass } : {})
-        };
+        if (editingId) {
+          // 编辑：updateUser 不接受 role，password 留空则不修改
+          body = {
+            username: getVal('f-username'),
+            name: getVal('f-name'),
+            phone: getVal('f-phone'),
+            email: getVal('f-email') || undefined,
+            status: getVal('f-status'),
+            ...(pass ? { password: pass } : {})
+          };
+        } else {
+          // 新建：createUser 需要 role、password 必填
+          body = {
+            username: getVal('f-username'),
+            name: getVal('f-name'),
+            phone: getVal('f-phone'),
+            email: getVal('f-email') || undefined,
+            role: getVal('f-role'),
+            status: getVal('f-status'),
+            password: pass || 'Init12345',
+            created: new Date().toISOString().split('T')[0]
+          };
+        }
       } else if (type === 'category') {
         body = {
           name: getVal('f-name'),

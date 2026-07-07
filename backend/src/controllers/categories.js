@@ -1,9 +1,9 @@
 const { pool } = require('../db/pool');
 const { ApiError } = require('../lib/api-error');
-const { toPaging } = require('../lib/pagination');
+const { toPaging, parsePaging } = require('../lib/pagination');
 
 async function listCategories(req, res) {
-    const { page, pageSize, search } = req.query;
+    const { search } = req.query;
     const where = [];
     const args = [];
     if (search) {
@@ -13,9 +13,8 @@ async function listCategories(req, res) {
     const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
     const [[c]] = await pool.execute(`SELECT COUNT(*) AS c FROM categories c ${whereSql}`, args);
 
-    const limit = Math.max(1, Math.min(1000, Number(pageSize)));
-    const offset = Math.max(0, Number((page - 1) * pageSize));
-    const [rows] = await pool.execute(
+    const { page, pageSize, limit, offset } = parsePaging(req.query);
+    const [rows] = await pool.query(
         `SELECT c.id, c.name, c.code, c.description AS \`desc\`,
             (SELECT COUNT(*) FROM medicines m WHERE m.category_id = c.id) AS count,
             c.sort, c.status
@@ -25,7 +24,7 @@ async function listCategories(req, res) {
        LIMIT ? OFFSET ?`,
         [...args, limit, offset]
     );
-    res.json({ data: rows, pagination: toPaging(req.query, c.c) });
+    res.json({ data: rows, pagination: toPaging({ page, pageSize }, c.c) });
 }
 
 async function getCategory(req, res) {

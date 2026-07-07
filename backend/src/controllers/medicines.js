@@ -1,11 +1,11 @@
 const { pool } = require('../db/pool');
 const { ApiError } = require('../lib/api-error');
-const { toPaging } = require('../lib/pagination');
+const { toPaging, parsePaging } = require('../lib/pagination');
 const { statusFromStock } = require('../lib/helpers');
 const { getCategoryIdByName } = require('../services/lookup');
 
 async function listMedicines(req, res) {
-    const { page, pageSize, search, category, status } = req.query;
+    const { search, category, status } = req.query;
     const where = [];
     const args = [];
 
@@ -31,9 +31,8 @@ async function listMedicines(req, res) {
         args
     );
 
-    const limit = Math.max(1, Math.min(1000, Number(pageSize)));
-    const offset = Math.max(0, Number((page - 1) * pageSize));
-    const [rows] = await pool.execute(
+    const { page, pageSize, limit, offset } = parsePaging(req.query);
+    const [rows] = await pool.query(
         `SELECT m.id, m.code, m.name, c.name AS category, m.spec, m.price, m.stock,
             DATE_FORMAT(m.expire_date, "%Y-%m-%d") AS expire,
             m.maker, m.status
@@ -44,7 +43,7 @@ async function listMedicines(req, res) {
        LIMIT ? OFFSET ?`,
         [...args, limit, offset]
     );
-    res.json({ data: rows, pagination: toPaging(req.query, c.c) });
+    res.json({ data: rows, pagination: toPaging({ page, pageSize }, c.c) });
 }
 
 async function getMedicine(req, res) {

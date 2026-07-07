@@ -5,11 +5,13 @@ CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(64) NOT NULL,
     name VARCHAR(64) NOT NULL,
     phone VARCHAR(32) NOT NULL,
+    email VARCHAR(128) NULL,
     role VARCHAR(16) NOT NULL,
     status VARCHAR(8) NOT NULL,
     password VARCHAR(255) NOT NULL,
     created_at DATE NOT NULL,
-    UNIQUE KEY uk_users_username (username)
+    UNIQUE KEY uk_users_username (username),
+    UNIQUE KEY uk_users_email (email)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
 CREATE TABLE IF NOT EXISTS categories (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -101,3 +103,20 @@ CREATE TABLE IF NOT EXISTS audit_log (
     KEY idx_audit_resource (resource),
     KEY idx_audit_created (created_at)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+CREATE TABLE IF NOT EXISTS password_resets (
+    id            INT PRIMARY KEY AUTO_INCREMENT,
+    account       VARCHAR(128) NOT NULL,
+    user_id       INT NULL,
+    code_hash     VARCHAR(255) NOT NULL,
+    token_hash    VARCHAR(255) NULL,
+    channel       VARCHAR(16) NOT NULL DEFAULT 'email',
+    target_masked VARCHAR(128) NOT NULL DEFAULT '',
+    expires_at    DATETIME NOT NULL,
+    attempts      INT NOT NULL DEFAULT 0,
+    consumed_at   DATETIME NULL,
+    created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_presets_account (account),
+    KEY idx_presets_user (user_id),
+    KEY idx_presets_expires (expires_at),
+    KEY idx_presets_created (created_at)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '密码重置请求记录';

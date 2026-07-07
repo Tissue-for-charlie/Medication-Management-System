@@ -7,12 +7,14 @@ TRUNCATE TABLE medicines;
 TRUNCATE TABLE suppliers;
 TRUNCATE TABLE categories;
 TRUNCATE TABLE users;
+TRUNCATE TABLE password_resets;
 SET FOREIGN_KEY_CHECKS = 1;
 INSERT INTO users (
         id,
         username,
         name,
         phone,
+        email,
         role,
         status,
         password,
@@ -23,6 +25,7 @@ VALUES (
         'admin',
         '张管理',
         '138-0000-0001',
+        'admin@pharma-sys.local',
         '超级管理员',
         '启用',
         '$2b$10$ToHIM103xJi4JLcgB1h8zOaAm4vANHKrnYmjGtIgTTTe7rFUV2Lmy',
@@ -33,6 +36,7 @@ VALUES (
         'user1',
         '李医生',
         '138-0000-0002',
+        'user1@pharma-sys.local',
         '管理员',
         '启用',
         '$2b$10$ToHIM103xJi4JLcgB1h8zOaAm4vANHKrnYmjGtIgTTTe7rFUV2Lmy',
@@ -43,6 +47,7 @@ VALUES (
         'user2',
         '王药师',
         '138-0000-0003',
+        'user2@pharma-sys.local',
         '普通用户',
         '启用',
         '$2b$10$ToHIM103xJi4JLcgB1h8zOaAm4vANHKrnYmjGtIgTTTe7rFUV2Lmy',
@@ -53,6 +58,7 @@ VALUES (
         'user3',
         '赵护士',
         '138-0000-0004',
+        'user3@pharma-sys.local',
         '普通用户',
         '禁用',
         '$2b$10$ToHIM103xJi4JLcgB1h8zOaAm4vANHKrnYmjGtIgTTTe7rFUV2Lmy',
@@ -63,6 +69,7 @@ VALUES (
         'user4',
         '刘仓管',
         '138-0000-0005',
+        'user4@pharma-sys.local',
         '普通用户',
         '启用',
         '$2b$10$ToHIM103xJi4JLcgB1h8zOaAm4vANHKrnYmjGtIgTTTe7rFUV2Lmy',

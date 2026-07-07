@@ -32,12 +32,13 @@ router.get('/db/ping', async (req, res, next) => {
 router.use('/auth', authRouter);
 
 // 受保护的API（需要JWT认证）
+// 权限矩阵（分层递进：普通用户 < 管理员 < 超级管理员）
 router.use('/users', authenticate('超级管理员'), usersRouter);
-router.use('/medicines', authenticate(), medicinesRouter);
-router.use('/categories', authenticate('超级管理员'), categoriesRouter);
-router.use('/suppliers', authenticate('超级管理员'), suppliersRouter);
-router.use('/procurement', authenticate('超级管理员'), procurementRouter);
+router.use('/medicines', authenticate({ read: undefined, write: '管理员' }), medicinesRouter);
+router.use('/categories', authenticate('管理员'), categoriesRouter);
+router.use('/suppliers', authenticate('管理员'), suppliersRouter);
+router.use('/procurement', authenticate('管理员'), procurementRouter);
 router.use('/sales', authenticate(), salesRouter);
-router.use('/stats', authenticate('超级管理员'), statsRouter);
+router.use('/stats', authenticate(), statsRouter);
 
 module.exports = { router };

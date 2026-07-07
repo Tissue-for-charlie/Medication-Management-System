@@ -1,13 +1,13 @@
 const { pool } = require('../db/pool');
 const { ApiError } = require('../lib/api-error');
-const { toPaging } = require('../lib/pagination');
+const { toPaging, parsePaging } = require('../lib/pagination');
 const { statusFromStock, makeCode } = require('../lib/helpers');
 const { getMedicineIdByName, getSupplierIdByName } = require('../services/lookup');
 const { recordAudit } = require('../services/audit');
 const { clearStatsCache } = require('./stats');
 
 async function listProcurement(req, res) {
-    const { page, pageSize, search, status } = req.query;
+    const { search, status } = req.query;
     const where = [];
     const args = [];
     if (search) {
@@ -29,9 +29,8 @@ async function listProcurement(req, res) {
         args
     );
 
-    const limit = Math.max(1, Math.min(1000, Number(pageSize)));
-    const offset = Math.max(0, Number((page - 1) * pageSize));
-    const [rows] = await pool.execute(
+    const { page, pageSize, limit, offset } = parsePaging(req.query);
+    const [rows] = await pool.query(
         `SELECT p.id, p.code, m.name AS medicine, s.name AS supplier, p.qty, p.price, p.total,
             DATE_FORMAT(p.order_date, "%Y-%m-%d") AS date,
             p.operator, p.status
@@ -43,7 +42,7 @@ async function listProcurement(req, res) {
        LIMIT ? OFFSET ?`,
         [...args, limit, offset]
     );
-    res.json({ data: rows, pagination: toPaging(req.query, c.c) });
+    res.json({ data: rows, pagination: toPaging({ page, pageSize }, c.c) });
 }
 
 async function getProcurement(req, res) {
